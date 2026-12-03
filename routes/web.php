@@ -1,33 +1,39 @@
+
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\StudentController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CourseController;
+use Illuminate\Support\Facades\Route;
 
+// Public home page
 Route::get('/', function () {
     return view('welcome');
 });
 
-// Route::get('/students', [StudentController::class, 'index'])
-//     ->name('students.index');
+// Guest routes (only accessible when logged out)
+Route::middleware('guest')->group(function () {
 
-// Route::get('/students/create', [StudentController::class, 'create'])
-//     ->name('students.create');
+    Route::get('/login', [AuthController::class, 'showLogin'])
+        ->name('login');
 
-// Route::post('/students', [StudentController::class, 'store'])
-//     ->name('students.store');
+    Route::post('/login', [AuthController::class, 'login']);
 
-// Route::get('/students/{id}', [StudentController::class,'show'])
-//     ->name('students.show');
+    Route::get('/register', [AuthController::class, 'showRegister'])
+        ->name('register');
 
-// Route::get('/students/{id}/edit', [StudentController::class, 'edit'])
-//     ->name('students.edit');
+    Route::post('/register', [AuthController::class, 'register']);
 
-// Route::put('/students/{id}', [StudentController::class, 'update'])
-//     ->name('students.update');
+});
 
-// Route::delete('/students/{id}', [StudentController::class, 'destroy'])
-//     ->name('students.destroy');
+// Authenticated routes (only accessible when logged in)
+Route::middleware('auth')->group(function () {
 
-Route::resource('students', StudentController::class);
-Route::resource('courses', CourseController::class);
+    Route::resource('students', StudentController::class);
+
+    Route::resource('courses', CourseController::class);
+
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+
+});
