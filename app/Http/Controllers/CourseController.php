@@ -93,4 +93,8 @@ class CourseController extends Controller
             'is_active'   => 'boolean',
         ];
     }
+
+    public function search(Request $request){
+        
+    }
 }

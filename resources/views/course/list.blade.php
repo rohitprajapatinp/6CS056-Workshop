@@ -19,7 +19,15 @@
             </tr>
         </thead>
 
-        <tbody>
+        <h1>Courses</h1>
+        <a href="{{route('courses.create)}}" class="btn">Create Course</a>
+        <div class="form-group">
+            <label for="course-search">Search Courses</label>
+
+            <input type="search" id="course-search" placeholder="Search by course name...">
+        </div>
+
+        <tbody id="course-results">
             @forelse($courses as $course)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
