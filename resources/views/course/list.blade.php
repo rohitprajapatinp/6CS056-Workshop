@@ -9,7 +9,7 @@
     <table>
         <thead>
             <tr>
-                <th>ID</th>
+                <th>No.</th>
                 <th>Name</th>
                 <th>Duration</th>
                 <th>Fee</th>
@@ -22,7 +22,7 @@
         <tbody>
             @forelse($courses as $course)
                 <tr>
-                    <td>{{ $course->id }}</td>
+                    <td>{{ $loop->iteration }}</td>
                     <td>{{ $course->name }}</td>
                     <td>{{ $course->duration }} weeks</td>
                     <td>{{ number_format($course->fee, 2) }}</td>
