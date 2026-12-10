@@ -10,10 +10,39 @@ class StudentController extends Controller
 {
     public function index()
     {
-        $students = Student::all();
+        return view('student.list');
+    }
 
-        return view('student.list', [
+    public function data(Request $request)
+    {
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:255'],
+            'page' => ['nullable', 'integer', 'min:1'],
+        ]);
+
+        $search = $validated['search'] ?? '';
+        $page = (int) ($validated['page'] ?? 1);
+        $perPage = 10;
+
+        $query = Student::query();
+
+        if ($search !== '') {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        $totalStudents = (clone $query)->count();
+        $lastPage = max(1, (int) ceil($totalStudents / $perPage));
+        $currentPage = min($page, $lastPage);
+        $students = $query
+            ->orderBy('id')
+            ->take($perPage)
+            ->skip(($currentPage - 1) * $perPage)
+            ->get();
+
+        return response()->json([
             'students' => $students,
+            'current_page' => $currentPage,
+            'last_page' => $lastPage,
         ]);
     }
 
