@@ -90,6 +90,10 @@ td {
     margin-bottom: 16px;
 }
 
+.search-group {
+    margin-top: 16px;
+}
+
 .form-group label {
     display: block;
     margin-bottom: 4px;
